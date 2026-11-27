@@ -1,0 +1,10 @@
+# SAP BTP Cloud Foundry: cf push (Python buildpack). Set the five variables with cf set-env, never in this file.
+applications:
+  - name: remittance-test-portals
+    memory: 256M
+    disk_quota: 512M
+    instances: 1
+    random-route: true
+    buildpacks:
+      - python_buildpack
+    command: uvicorn app:app --host 0.0.0.0 --port $PORT
